@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harineash T | Tech Titan Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f7f3ec;--bg2:#fdfaf5;--bg3:#ede8df;
+  --accent:#b45309;--accent2:#7c3aed;--accent3:#0f766e;
+  --accent-light:#fef3c7;--accent2-light:#ede9fe;
+  --text:#2c1810;--muted:#6b5744;--subtle:#a0856e;
+  --border:#d6c9b6;--card:#fdfaf5;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
+canvas#bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+section,nav,footer,.wrap{position:relative;z-index:1}
+
+nav{background:rgba(247,243,236,0.94);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-icon{width:34px;height:34px;background:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.logo-text{font-size:15px;font-weight:900;letter-spacing:1px;color:var(--text);line-height:1}
+.logo-sub{font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--subtle)}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+
+.hero{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-light);border:1px solid #fcd34d;color:#92400e;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:6px 18px;border-radius:30px;margin-bottom:1.5rem}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero h1{font-size:clamp(2.8rem,7vw,5rem);font-weight:900;letter-spacing:-2px;line-height:1.05;margin-bottom:0.6rem;color:var(--text)}
+.hero h1 span{color:var(--accent)}
+.tagline{font-size:1.05rem;color:var(--muted);margin-bottom:0.5rem;font-weight:500}
+.college-pill{display:inline-flex;align-items:center;gap:6px;background:var(--accent2-light);border:1px solid #c4b5fd;color:#5b21b6;font-size:12px;font-weight:600;padding:5px 16px;border-radius:20px;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:3rem}
+.btn-fill{background:var(--accent);color:#fff;font-weight:700;padding:12px 28px;border-radius:7px;font-size:13px;letter-spacing:1px;border:none;cursor:pointer;text-decoration:none;transition:opacity .15s;display:inline-block}
+.btn-fill:hover{opacity:0.85}
+.btn-ghost{border:1.5px solid var(--accent);color:var(--accent);background:transparent;padding:11px 28px;border-radius:7px;font-size:13px;letter-spacing:1px;cursor:pointer;text-decoration:none;transition:background .15s;display:inline-block}
+.btn-ghost:hover{background:var(--accent-light)}
+.stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap}
+.stat-box{text-align:center;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 24px}
+.stat-n{font-size:2rem;font-weight:900;color:var(--accent);line-height:1}
+.stat-l{font-size:11px;color:var(--subtle);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+
+.wrap{max-width:960px;margin:0 auto;padding:0 1.5rem}
+.sec{padding:4.5rem 0}
+.sec-eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:4px}
+.sec-title{font-size:2rem;font-weight:900;color:var(--text);margin-bottom:6px}
+.sec-rule{width:40px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:2.5rem}
+.divider{height:1px;background:var(--border);margin:0 1.5rem}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.about-text p{color:var(--muted);margin-bottom:1rem;font-size:14px;line-height:1.85}
+.detail-list{display:flex;flex-direction:column;gap:10px}
+.dr{display:flex;align-items:center;gap:12px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:11px 14px}
+.dr-icon{color:var(--accent);font-size:17px;flex-shrink:0;width:20px;text-align:center}
+.dr-lbl{font-size:11px;color:var(--subtle);text-transform:uppercase;letter-spacing:1px}
+.dr-val{font-size:13px;font-weight:600;color:var(--text)}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.sk{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.2rem 0.9rem;text-align:center;transition:border-color .2s,transform .2s}
+.sk:hover{border-color:var(--accent);transform:translateY(-3px)}
+.sk-ico{font-size:26px;color:var(--accent);margin-bottom:8px;display:block}
+.sk-name{font-size:13px;font-weight:700;color:var(--text)}
+.sk-sub{font-size:10.5px;color:var(--subtle);margin-top:3px;line-height:1.4}
+.sk-bar{height:3px;background:var(--border);border-radius:2px;margin-top:10px}
+.sk-fill{height:100%;border-radius:2px;background:var(--accent)}
+
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem}
+.proj{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:border-color .2s,transform .2s;border-top:3px solid var(--accent)}
+.proj:nth-child(2){border-top-color:var(--accent2)}.proj:nth-child(3){border-top-color:var(--accent3)}
+.proj:nth-child(4){border-top-color:#b45309}.proj:nth-child(5){border-top-color:#7c3aed}.proj:nth-child(6){border-top-color:#0f766e}
+.proj:hover{transform:translateY(-3px);border-color:var(--accent)}
+.proj-cat{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+.proj-title{font-size:15px;font-weight:800;color:var(--text);margin-bottom:8px;line-height:1.3}
+.proj-desc{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:11px;background:var(--accent-light);color:#92400e;border:1px solid #fcd34d;padding:3px 9px;border-radius:20px;font-weight:600}
+
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.cert{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.1rem;display:flex;align-items:center;gap:12px;transition:border-color .2s}
+.cert:hover{border-color:var(--accent2)}
+.cert-ico{width:42px;height:42px;border-radius:8px;background:var(--accent2-light);border:1px solid #c4b5fd;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#5b21b6;font-size:20px}
+.cert-name{font-size:13px;font-weight:700;color:var(--text);line-height:1.3}
+.cert-org{font-size:11px;color:var(--subtle);margin-top:2px}
+.cert-score{font-size:11px;color:var(--accent3);font-weight:700;margin-top:3px}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.ci{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:13px 14px;margin-bottom:10px}
+.ci-icon{color:var(--accent);font-size:18px;flex-shrink:0}
+.ci-lbl{font-size:11px;color:var(--subtle);text-transform:uppercase;letter-spacing:1px}
+.ci-val{font-size:13px;font-weight:600;color:var(--text)}
+.soc{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:13px 14px;text-decoration:none;color:var(--text);transition:border-color .2s;margin-bottom:10px}
+.soc:hover{border-color:var(--accent)}
+.soc-ico{font-size:20px;color:var(--accent)}
+.soc-lbl{font-size:11px;color:var(--subtle);text-transform:uppercase;letter-spacing:1px}
+.soc-val{font-size:13px;font-weight:600}
+.soc-ext{margin-left:auto;font-size:13px;color:var(--subtle)}
+.resume-box{background:var(--accent);border-radius:12px;padding:2.2rem 1.75rem;text-align:center;margin-top:1.5rem}
+.resume-box h3{font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:6px}
+.resume-box p{color:rgba(255,255,255,0.82);font-size:13px;margin-bottom:1.25rem}
+.btn-white{background:#fdfaf5;color:var(--accent);font-weight:800;padding:11px 26px;border-radius:7px;font-size:13px;letter-spacing:1px;border:none;cursor:pointer;transition:opacity .15s}
+.btn-white:hover{opacity:0.9}
+
+footer{border-top:1.5px solid var(--border);padding:1.75rem;text-align:center;background:var(--bg2);color:var(--subtle);font-size:12px}
+.fa{color:var(--accent);font-weight:700}
+@media(max-width:620px){.about-grid,.contact-grid{grid-template-columns:1fr}.nav-links{display:none}.stats{gap:10px}}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="14" x2="22" y2="14"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="14" x2="4" y2="14"/></svg>
+    </div>
+    <div><div class="logo-text">Tech Titan</div><div class="logo-sub">Harineash T</div></div>
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certs">Certs</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge"><span class="badge-dot"></span> ECE Engineer in the Making</div>
+  <h1>Harineash <span>T</span></h1>
+  <p class="tagline">Building Tomorrow's Circuits Today &nbsp;&middot;&nbsp; Embedded Systems &nbsp;&middot;&nbsp; IoT &nbsp;&middot;&nbsp; PCB Design</p>
+  <p class="college-pill">&#127979;&nbsp; Bannari Amman Institute of Technology &nbsp;&middot;&nbsp; ECE &nbsp;&middot;&nbsp; CGPA 8.86</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-fill">View Projects</a>
+    <a href="#contact" class="btn-ghost">Get in Touch</a>
+  </div>
+  <div class="stats">
+    <div class="stat-box"><div class="stat-n">8.86</div><div class="stat-l">CGPA</div></div>
+    <div class="stat-box"><div class="stat-n">5+</div><div class="stat-l">Projects</div></div>
+    <div class="stat-box"><div class="stat-n">4+</div><div class="stat-l">Certifications</div></div>
+    <div class="stat-box"><div class="stat-n">1st</div><div class="stat-l">Year ECE</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+<div class="wrap">
+
+<section class="sec" id="about">
+  <div class="sec-eyebrow">// 01 &middot; about</div>
+  <div class="sec-title">Who I Am</div>
+  <div class="sec-rule"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm Harineash T, a first-year Electronics & Communication Engineering student at Bannari Amman Institute of Technology, Coimbatore. I'm deeply passionate about embedded systems, IoT, and PCB design &mdash; the intersection of hardware and software that powers smart devices.</p>
+      <p>From designing PCB layouts to building IoT-connected systems with Arduino and ESP8266, I love turning ideas into real working circuits. I believe in learning by building &mdash; every project teaches something new.</p>
+      <p>I'm actively growing through NPTEL certifications, hands-on projects, and IEEE student activities. My goal is to become a skilled embedded systems engineer who builds meaningful, real-world solutions.</p>
+    </div>
+    <div class="detail-list">
+      <div class="dr"><div class="dr-icon">&#128100;</div><div><div class="dr-lbl">Name</div><div class="dr-val">Harineash T</div></div></div>
+      <div class="dr"><div class="dr-icon">&#127968;</div><div><div class="dr-lbl">College</div><div class="dr-val">Bannari Amman Institute of Technology</div></div></div>
+      <div class="dr"><div class="dr-icon">&#9107;</div><div><div class="dr-lbl">Department</div><div class="dr-val">Electronics & Communication Engg.</div></div></div>
+      <div class="dr"><div class="dr-icon">&#128205;</div><div><div class="dr-lbl">Location</div><div class="dr-val">Coimbatore, Tamil Nadu</div></div></div>
+      <div class="dr"><div class="dr-icon">&#11088;</div><div><div class="dr-lbl">CGPA</div><div class="dr-val">8.86 / 10.0</div></div></div>
+      <div class="dr"><div class="dr-icon">&#9993;</div><div><div class="dr-lbl">Email</div><div class="dr-val">harineash007@gmail.com</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="skills">
+  <div class="sec-eyebrow">// 02 &middot; skills</div>
+  <div class="sec-title">Technical Arsenal</div>
+  <div class="sec-rule"></div>
+  <div class="skills-grid">
+    <div class="sk"><div class="sk-ico">&#128268;</div><div class="sk-name">PCB Design</div><div class="sk-sub">Altium Professional</div><div class="sk-bar"><div class="sk-fill" style="width:78%"></div></div></div>
+    <div class="sk"><div class="sk-ico">&#129302;</div><div class="sk-name">Embedded Systems</div><div class="sk-sub">Arduino &middot; ESP32</div><div class="sk-bar"><div class="sk-fill" style="width:72%"></div></div></div>
+    <div class="sk"><div class="sk-ico">&#127760;</div><div class="sk-name">IoT</div><div class="sk-sub">ESP8266 &middot; ThingSpeak</div><div class="sk-bar"><div class="sk-fill" style="width:68%"></div></div></div>
+    <div class="sk"><div class="sk-ico">&#128187;</div><div class="sk-name">C Programming</div><div class="sk-sub">VSCode &middot; Arduino IDE</div><div class="sk-bar"><div class="sk-fill" style="width:71%"></div></div></div>
+    <div class="sk"><div class="sk-ico">&#128225;</div><div class="sk-name">RF Comm.</div><div class="sk-sub">LoRa &middot; Wireless</div><div class="sk-bar"><div class="sk-fill" style="width:62%"></div></div></div>
+    <div class="sk"><div class="sk-ico">&#9889;</div><div class="sk-name">Circuit Analysis</div><div class="sk-sub">Design &middot; Simulation</div><div class="sk-bar"><div class="sk-fill" style="width:74%"></div></div></div>
+    <div class="sk"><div class="sk-ico">&#128300;</div><div class="sk-name">MATLAB</div><div class="sk-sub">Basic Simulations</div><div class="sk-bar"><div class="sk-fill" style="width:44%"></div></div></div>
+    <div class="sk"><div class="sk-ico">&#128161;</div><div class="sk-name">Design Thinking</div><div class="sk-sub">NPTEL Certified</div><div class="sk-bar"><div class="sk-fill" style="width:60%"></div></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="projects">
+  <div class="sec-eyebrow">// 03 &middot; projects</div>
+  <div class="sec-title">What I've Built</div>
+  <div class="sec-rule"></div>
+  <div class="proj-grid">
+    <div class="proj"><div class="proj-cat">IoT &middot; Automation</div><div class="proj-title">Smart Home Automation System</div><div class="proj-desc">Wi-Fi based home automation using ESP8266 to control appliances remotely with a cloud dashboard for real-time monitoring.</div><div class="tags"><span class="tag">ESP8266</span><span class="tag">IoT</span><span class="tag">Wi-Fi</span><span class="tag">Cloud</span></div></div>
+    <div class="proj"><div class="proj-cat">Robotics &middot; Embedded</div><div class="proj-title">Line Follower Bot</div><div class="proj-desc">Autonomous robot using IR sensors and motor driver IC with PID-based control for smooth, accurate line navigation.</div><div class="tags"><span class="tag">Arduino</span><span class="tag">IR Sensors</span><span class="tag">Motor Driver</span><span class="tag">PID</span></div></div>
+    <div class="proj"><div class="proj-cat">RF &middot; Communication</div><div class="proj-title">LoraComm &mdash; RF Based Switching</div><div class="proj-desc">Long-range LoRa RF communication for device switching and emergency alert broadcasting without internet connectivity.</div><div class="tags"><span class="tag">LoRa</span><span class="tag">RF</span><span class="tag">Emergency Alerts</span><span class="tag">PCB</span></div></div>
+    <div class="proj"><div class="proj-cat">Smart Systems &middot; Safety</div><div class="proj-title">Smart Street Light + Women's Safety SOS</div><div class="proj-desc">Automated street lighting with fault detection and an SOS module that sends GPS-tagged emergency alerts to saved contacts.</div><div class="tags"><span class="tag">IoT</span><span class="tag">GPS</span><span class="tag">SOS Alert</span><span class="tag">Fault Detection</span></div></div>
+    <div class="proj"><div class="proj-cat">PCB Design</div><div class="proj-title">Multiple Custom PCB Designs</div><div class="proj-desc">Designed and fabricated PCBs for power supply boards, sensor breakouts, and IoT nodes using Altium and EasyEDA.</div><div class="tags"><span class="tag">Altium</span><span class="tag">EasyEDA</span><span class="tag">Schematic</span><span class="tag">Layout</span></div></div>
+    <div class="proj"><div class="proj-cat">IoT &middot; Monitoring</div><div class="proj-title">IoT Temperature &amp; Humidity Monitor</div><div class="proj-desc">Real-time environment monitor using ESP8266 and DHT11 with cloud visualisation. Custom PCB designed and fabricated.</div><div class="tags"><span class="tag">ESP8266</span><span class="tag">DHT11</span><span class="tag">ThingSpeak</span><span class="tag">PCB</span></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="certs">
+  <div class="sec-eyebrow">// 04 &middot; certifications</div>
+  <div class="sec-title">Credentials</div>
+  <div class="sec-rule"></div>
+  <div class="cert-grid">
+    <div class="cert"><div class="cert-ico">&#127942;</div><div><div class="cert-name">Design Thinking for Innovation</div><div class="cert-org">NPTEL &middot; 2026</div><div class="cert-score">Score: 56/100</div></div></div>
+    <div class="cert"><div class="cert-ico">&#129302;</div><div><div class="cert-name">Arduino &amp; Embedded Systems Fundamentals</div><div class="cert-org">Udemy &middot; 2026</div><div class="cert-score">Completed</div></div></div>
+    <div class="cert"><div class="cert-ico">&#128268;</div><div><div class="cert-name">PCB Design for Beginners using KiCad</div><div class="cert-org">Online Course &middot; 2026</div><div class="cert-score">Completed</div></div></div>
+    <div class="cert"><div class="cert-ico">&#128187;</div><div><div class="cert-name">C Programming for Beginners</div><div class="cert-org">NPTEL &middot; 2026</div><div class="cert-score">Completed</div></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="contact">
+  <div class="sec-eyebrow">// 05 &middot; contact</div>
+  <div class="sec-title">Let's Connect</div>
+  <div class="sec-rule"></div>
+  <div class="contact-grid">
+    <div>
+      <div class="ci"><div class="ci-icon">&#128222;</div><div><div class="ci-lbl">Phone</div><div class="ci-val">+91 9150161647</div></div></div>
+      <div class="ci"><div class="ci-icon">&#9993;</div><div><div class="ci-lbl">Email</div><div class="ci-val">harineash007@gmail.com</div></div></div>
+      <div class="ci"><div class="ci-icon">&#128205;</div><div><div class="ci-lbl">Location</div><div class="ci-val">Coimbatore, Tamil Nadu, India</div></div></div>
+    </div>
+    <div>
+      <a class="soc" href="https://github.com/harineasht-ec25" target="_blank">
+        <div class="soc-ico">&#128025;</div>
+        <div><div class="soc-lbl">GitHub</div><div class="soc-val">harineasht-ec25</div></div>
+        <div class="soc-ext">&#8599;</div>
+      </a>
+      <a class="soc" href="https://www.linkedin.com/in/harineash-t39/" target="_blank">
+        <div class="soc-ico">&#128101;</div>
+        <div><div class="soc-lbl">LinkedIn</div><div class="soc-val">harineash-t39</div></div>
+        <div class="soc-ext">&#8599;</div>
+      </a>
+      <div class="resume-box">
+        <h3>Download Resume</h3>
+        <p>Get my latest resume with all projects, skills and certifications.</p>
+        <a href="Harineash_T_Resume.docx" download class="btn-white">&#8595; Download Resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p>Designed &amp; built by <span class="fa">Harineash T</span> &nbsp;&middot;&nbsp; B.E. ECE &nbsp;&middot;&nbsp; Bannari Amman Institute of Technology</p>
+  <p style="margin-top:5px;opacity:0.6">&copy; 2026 &middot; Coimbatore, Tamil Nadu</p>
+</footer>
+
+<script>
+const cv = document.getElementById('bg');
+const cx = cv.getContext('2d');
+function resize(){ cv.width = window.innerWidth; cv.height = window.innerHeight; draw(); }
+function draw(){
+  cx.clearRect(0, 0, cv.width, cv.height);
+  cx.strokeStyle = 'rgba(180,140,90,0.07)';
+  cx.lineWidth = 1;
+  const step = 60;
+  const diag = cv.width + cv.height;
+  for(let i = -cv.height; i < cv.width; i += step){
+    cx.beginPath(); cx.moveTo(i, 0); cx.lineTo(i + diag, diag); cx.stroke();
+  }
+}
+resize();
+window.addEventListener('resize', resize);
+
+const obs = new IntersectionObserver(en => {
+  en.forEach(e => { if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.proj,.sk,.cert,.dr').forEach(el => {
+  el.style.opacity = '0'; el.style.transform = 'translateY(16px)';
+  el.style.transition = 'opacity 0.4s ease, transform 0.4s ease, border-color .2s';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
