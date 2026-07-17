@@ -8,4 +8,4 @@ Personal portfolio website showcasing projects, skills and certifications.
 - JavaScript
 
 ## Author
-Harineash T
+Harineash   T
